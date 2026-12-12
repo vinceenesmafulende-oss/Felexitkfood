@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f47700">
+<meta name="description" content="Felex Food - O sabor que surpreende. Consulta o menu e faz a tua encomenda.">
+<title>Felex Food | O sabor que surpreende</title>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+:root {
+    --orange:#f47700;
+    --dark:#242424;
+    --green:#25D366;
+    --light:#fff8ef;
+    --white:#fff;
+    --gray:#777;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+html { scroll-behavior:smooth; scroll-padding-top:125px; }
+body {
+    font-family:Arial,sans-serif;
+    background:var(--light);
+    color:var(--dark);
+    padding-bottom:100px;
+}
+button { cursor:pointer; font-family:inherit; border:none; }
+button:disabled { opacity:.5; cursor:not-allowed; }
+
+/* CABEÇALHO */
+header {
+    background:white;
+    padding:15px 5%;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    box-shadow:0 2px 12px #00000010;
+    position:sticky;
+    top:0;
+    z-index:100;
+    min-height:60px;
+}
+.logo { font-size:23px; font-weight:bold; color:var(--orange); }
+.logo span { color:var(--dark); }
+.header-actions { display:flex; gap:18px; align-items:center; }
+.icon-btn {
+    background:transparent;
+    color:var(--dark);
+    position:relative;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+}
+.icon-btn svg { width:25px; height:25px; }
+.cart-count {
+    position:absolute;
+    top:-9px;
+    right:-10px;
+    background:var(--orange);
+    color:white;
+    border-radius:50%;
+    font-size:11px;
+    min-width:18px;
+    height:18px;
+    display:grid;
+    place-items:center;
+}
+
+/* NAVEGAÇÃO */
+.bottom-bar {
+    position:sticky;
+    top:60px;
+    width:100%;
+    background:white;
+    box-shadow:0 3px 12px #00000012;
+    padding:12px 5%;
+    display:flex;
+    justify-content:space-around;
+    z-index:99;
+}
+.bottom-bar a {
+    text-decoration:none;
+    color:var(--dark);
+    font-size:12px;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:4px;
+}
+.bottom-bar svg { width:22px; height:22px; color:var(--orange); }
+
+/* MENU LATERAL */
+.menu-overlay {
+    position:fixed;
+    inset:0;
+    background:#0008;
+    z-index:200;
+    display:none;
+}
+.menu-overlay.active { display:block; }
+.sidebar {
+    position:fixed;
+    top:0;
+    left:-290px;
+    width:270px;
+    height:100%;
+    height:100dvh;
+    background:white;
+    z-index:201;
+    padding:25px 20px;
+    transition:left .3s ease;
+    overflow-y:auto;
+}
+.sidebar.active { left:0; }
+.sidebar-top {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:30px;
+}
+.sidebar a {
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:15px 8px;
+    text-decoration:none;
+    color:var(--dark);
+    border-bottom:1px solid #eee;
+    font-size:15px;
+}
+.sidebar a svg { width:20px; color:var(--orange); }
+
+/* DESTAQUE */
+.hero {
+    margin:20px auto;
+    width:90%;
+    min-height:230px;
+    border-radius:18px;
+    background:linear-gradient(90deg,#000b,#0003),url("foto1.jpg") center/cover;
+    display:flex;
+    align-items:center;
+    padding:25px;
+    color:white;
+}
+.hero-content { max-width:430px; }
+.hero h1 { font-size:32px; margin-bottom:10px; }
+.hero p { line-height:1.5; margin-bottom:18px; }
+.btn {
+    padding:13px 20px;
+    border-radius:9px;
+    font-size:14px;
+    font-weight:bold;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    text-decoration:none;
+}
+.btn-orange { background:var(--orange); color:white; }
+
+/* SECÇÕES */
+.section { width:90%; margin:30px auto; }
+.section-title { font-size:22px; margin-bottom:18px; }
+.section-subtitle { color:var(--gray); margin-top:-10px; margin-bottom:20px; font-size:14px; }
+
+/* PESQUISA */
+.search-box {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    background:white;
+    border:1px solid #eee;
+    border-radius:10px;
+    padding:12px;
+    margin-bottom:22px;
+}
+.search-box svg { color:var(--gray); width:20px; }
+.search-box input { border:none; outline:none; width:100%; font-size:15px; }
+
+/* PRODUTOS */
+.products {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:18px;
+}
+.product-card {
+    background:white;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 3px 12px #0000000c;
+}
+.product-card img {
+    width:100%;
+    height:165px;
+    object-fit:cover;
+    display:block;
+}
+.product-info { padding:15px; }
+.product-info h3 { font-size:17px; margin-bottom:8px; }
+.product-info p {
+    color:var(--gray);
+    font-size:13px;
+    line-height:1.4;
+    min-height:35px;
+}
+.product-bottom {
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    margin-top:15px;
+    gap:5px;
+}
+.price { font-weight:bold; color:var(--orange); font-size:17px; }
+.add-btn {
+    background:var(--orange);
+    color:white;
+    border-radius:8px;
+    padding:10px 13px;
+    display:flex;
+    align-items:center;
+    gap:6px;
+}
+.add-btn svg { width:17px; height:17px; }
+.add-btn:active { transform:scale(.96); }
+
+/* CARRINHO PRINCIPAL */
+.cart-box {
+    background:white;
+    padding:20px;
+    border-radius:14px;
+    box-shadow:0 3px 12px #0000000c;
+}
+.empty-cart { color:var(--gray); text-align:center; padding:20px 0; }
+.cart-item {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:10px;
+    border-bottom:1px solid #eee;
+    padding:12px 0;
+}
+.cart-item-info { flex:1; min-width:0; }
+.cart-item-info strong { font-size:14px; }
+.cart-item-info small { display:block; color:var(--gray); margin-top:5px; }
+.quantity-controls {
+    display:flex;
+    align-items:center;
+    gap:9px;
+    flex-shrink:0;
+}
+.quantity-controls button {
+    width:29px;
+    height:29px;
+    border-radius:6px;
+    background:#fff0df;
+    color:var(--orange);
+    font-weight:bold;
+    font-size:17px;
+}
+.remove-btn { background:transparent !important; color:#e53935 !important; padding:5px; }
+.remove-btn svg { width:18px; height:18px; }
+.cart-total {
+    display:flex;
+    justify-content:space-between;
+    font-weight:bold;
+    font-size:18px;
+    margin:20px 0;
+}
+.btn-order {
+    width:100%;
+    background:var(--green);
+    color:white;
+    font-size:15px;
+    padding:15px;
+}
+.btn-order svg { width:21px; height:21px; }
+
+/* CARRINHO FLUTUANTE */
+.floating-cart { position:fixed; bottom:18px; right:18px; z-index:150; }
+.floating-cart-button {
+    background:var(--dark);
+    color:white;
+    padding:13px 17px;
+    border-radius:50px;
+    display:flex;
+    align-items:center;
+    gap:12px;
+    box-shadow:0 5px 20px #0004;
+    min-width:190px;
+    justify-content:space-between;
+}
+.floating-cart-button svg { width:23px; height:23px; color:var(--orange); }
+.float-cart-info { display:flex; flex-direction:column; align-items:flex-start; gap:3px; }
+.float-cart-info strong { font-size:13px; }
+.float-cart-info small { color:#ddd; font-size:12px; }
+.float-badge {
+    background:var(--orange);
+    color:white;
+    width:23px;
+    height:23px;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    font-size:12px;
+    font-weight:bold;
+}
+
+/* PAINEL FLUTUANTE */
+.floating-panel {
+    position:absolute;
+    bottom:65px;
+    right:0;
+    width:min(340px,calc(100vw - 36px));
+    background:white;
+    border-radius:15px;
+    box-shadow:0 5px 30px #0003;
+    padding:17px;
+    display:none;
+    max-height:65vh;
+    overflow-y:auto;
+}
+.floating-panel.active { display:block; animation:aparecer .2s ease; }
+@keyframes aparecer {
+    from { opacity:0; transform:translateY(10px); }
+    to { opacity:1; transform:translateY(0); }
+}
+.float-panel-header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-bottom:12px;
+}
+.float-panel-header h3 { font-size:17px; }
+.close-float {
+    background:#fff0df;
+    color:var(--orange);
+    border-radius:50%;
+    width:30px;
+    height:30px;
+    display:grid;
+    place-items:center;
+}
+.close-float svg { width:17px; }
+.float-item {
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:10px 0;
+    border-bottom:1px solid #eee;
+}
+.float-item img {
+    width:52px;
+    height:52px;
+    border-radius:9px;
+    object-fit:cover;
+}
+.float-item-info { flex:1; min-width:0; }
+.float-item-info strong { font-size:12px; display:block; margin-bottom:5px; }
+.float-item-info small { color:var(--gray); font-size:12px; display:block; margin-top:3px; }
+.float-total {
+    display:flex;
+    justify-content:space-between;
+    font-weight:bold;
+    margin:17px 0;
+    font-size:16px;
+}
+.float-view-btn {
+    display:block;
+    width:100%;
+    background:var(--orange);
+    color:white;
+    padding:12px;
+    border-radius:9px;
+    font-weight:bold;
+}
+
+/* NOTIFICAÇÃO */
+.toast {
+    position:fixed;
+    top:85px;
+    left:50%;
+    transform:translate(-50%,-20px);
+    background:#242424;
+    color:white;
+    padding:13px 18px;
+    border-radius:10px;
+    box-shadow:0 4px 18px #0003;
+    display:flex;
+    align-items:center;
+    gap:10px;
+    z-index:300;
+    opacity:0;
+    visibility:hidden;
+    transition:.3s;
+    width:max-content;
+    max-width:90%;
+    font-size:13px;
+}
+.toast.active { opacity:1; visibility:visible; transform:translate(-50%,0); }
+.toast svg { color:var(--green); width:20px; flex-shrink:0; }
+
+/* ENTREGA */
+.delivery-box {
+    background:#fff0df;
+    padding:20px;
+    border-radius:14px;
+    line-height:1.7;
+}
+.delivery-box svg { color:var(--orange); vertical-align:middle; width:19px; }
+
+/* RODAPÉ */
+footer {
+    background:var(--dark);
+    color:white;
+    padding:30px 5%;
+    text-align:center;
+}
+footer h2 { color:var(--orange); margin-bottom:10px; }
+footer p { color:#ddd; font-size:14px; margin:9px 0; }
+.footer-contact {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:9px;
+    margin-top:12px;
+}
+.footer-contact a { color:white; text-decoration:none; }
+.footer-contact svg { width:19px; height:19px; color:var(--green); }
+.no-results { color:var(--gray); padding:20px; text-align:center; }
+
+@media(max-width:480px) {
+    .hero h1 { font-size:26px; }
+    .products { grid-template-columns:1fr 1fr; gap:12px; }
+    .product-card img { height:125px; }
+    .product-info { padding:11px; }
+    .product-info h3 { font-size:14px; }
+    .product-info p { font-size:12px; }
+    .price { font-size:14px; }
+    .add-btn { padding:8px; font-size:12px; }
+    .floating-cart { right:12px; bottom:12px; }
+    .floating-cart-button { min-width:175px; }
+    .cart-item { flex-wrap:wrap; }
+}
+@media(prefers-reduced-motion:reduce) {
+    html { scroll-behavior:auto; }
+    *, *::before, *::after { animation-duration:.01ms !important; transition-duration:.01ms !important; }
+}
+</style>
+</head>
+
+<body>
+<header>
+    <button class="icon-btn" onclick="abrirMenu()" aria-label="Abrir menu" type="button">
+        <i data-lucide="menu"></i>
+    </button>
+    <div class="logo">Felex <span>Food</span></div>
+    <div class="header-actions">
+        <button class="icon-btn" onclick="irParaCarrinho()" aria-label="Ir para o carrinho" type="button">
+            <i data-lucide="shopping-cart"></i>
+            <span class="cart-count" id="cartCount">0</span>
+        </button>
+    </div>
+</header>
+
+<nav class="bottom-bar" aria-label="Navegação principal">
+    <a href="#inicio"><i data-lucide="house"></i>Início</a>
+    <a href="#produtos"><i data-lucide="utensils"></i>Menu</a>
+    <a href="#carrinho"><i data-lucide="shopping-bag"></i>Carrinho</a>
+    <a href="#contactos"><i data-lucide="phone"></i>Contactos</a>
+</nav>
+
+<div class="menu-overlay" id="menuOverlay" onclick="fecharMenu()"></div>
+<nav class="sidebar" id="sidebar" aria-label="Menu lateral">
+    <div class="sidebar-top">
+        <div class="logo">Felex <span>Food</span></div>
+        <button class="icon-btn" onclick="fecharMenu()" aria-label="Fechar menu" type="button">
+            <i data-lucide="x"></i>
+        </button>
+    </div>
+    <a href="#inicio" onclick="fecharMenu()"><i data-lucide="house"></i>Início</a>
+    <a href="#produtos" onclick="fecharMenu()"><i data-lucide="utensils"></i>Nosso menu</a>
+    <a href="#carrinho" onclick="fecharMenu()"><i data-lucide="shopping-cart"></i>Meu carrinho</a>
+    <a href="#entrega" onclick="fecharMenu()"><i data-lucide="truck"></i>Entregas</a>
+    <a href="#contactos" onclick="fecharMenu()"><i data-lucide="phone"></i>Contactos</a>
+    <a href="#sobre" onclick="fecharMenu()"><i data-lucide="info"></i>Sobre nós</a>
+</nav>
+
+<div class="toast" id="toast" role="status" aria-live="polite">
+    <i data-lucide="check-circle"></i>
+    <span id="toastMessage">Produto adicionado!</span>
+</div>
+
+<section class="hero" id="inicio">
+    <div class="hero-content">
+        <h1>O sabor que surpreende!</h1>
+        <p>Descobre os nossos sabores e faz a tua encomenda. Estamos prontos para te servir!</p>
+        <a href="#produtos" class="btn btn-orange">Ver nosso menu <i data-lucide="arrow-right"></i></a>
+    </div>
+</section>
+
+<section class="section" id="produtos">
+    <h2 class="section-title">O nosso menu</h2>
+    <p class="section-subtitle">Escolhe os teus favoritos.</p>
+    <div class="search-box">
+        <i data-lucide="search"></i>
+        <input type="search" id="searchInput" placeholder="Pesquisar comida..." oninput="pesquisarProdutos()" aria-label="Pesquisar comida">
+    </div>
+
+    <div class="products" id="products">
+        <article class="product-card" data-name="burger batata frita">
+            <img src="foto3.jpg" alt="Burger com batata frita" loading="lazy">
+            <div class="product-info">
+                <h3>Burger + Batata frita</h3>
+                <p>Uma combinação deliciosa para matar a fome.</p>
+                <div class="product-bottom">
+                    <span class="price">250 MTS</span>
+                    <button class="add-btn" onclick="adicionar('Burger + Batata frita',250,'foto3.jpg')" type="button">
+                        <i data-lucide="plus"></i>Adicionar
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <article class="product-card" data-name="bolinhos">
+            <img src="foto6.jpg" alt="Bolinhos" loading="lazy">
+            <div class="product-info">
+                <h3>Bolinhos</h3>
+                <p>Uma opção saborosa para qualquer momento.</p>
+                <div class="product-bottom">
+                    <span class="price">100 MTS</span>
+                    <button class="add-btn" onclick="adicionar('Bolinhos',100,'foto6.jpg')" type="button">
+                        <i data-lucide="plus"></i>Adicionar
+                    </button>
+                </div>
+            </div>
+        </article>
+
+        <article class="product-card" data-name="pizza bebidas asas frango combo especial">
+            <img src="foto2.jpg" alt="Pizza com bebidas e asas de frango" loading="lazy">
+            <div class="product-info">
+                <h3>Combo especial</h3>
+                <p>Pizza + 2 bebidas + 6 asas de frango.</p>
+                <div class="product-bottom">
+                    <span class="price">550 MTS</span>
+                    <button class="add-btn" onclick="adicionar('Combo especial',550,'foto2.jpg')" type="button">
+                        <i data-lucide="plus"></i>Adicionar
+                    </button>
+                </div>
+            </div>
+        </article>
+    </div>
+    <p id="noResults" class="no-results" style="display:none;">Nenhum produto encontrado.</p>
+</section>
+
+<section class="section" id="carrinho">
+    <h2 class="section-title">O teu carrinho</h2>
+    <div class="cart-box">
+        <div id="cartItems"><p class="empty-cart">O teu carrinho está vazio.</p></div>
+        <div class="cart-total"><span>Total:</span><span id="cartTotal">0 MTS</span></div>
+        <button class="btn btn-order" onclick="finalizar()" type="button">
+            <svg viewBox="0 0 448 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path fill="currentColor" d="M380.9 97.1C339 55.1 283.2 32 223.9 32 101.5 32 1.9 131.6 1.9 254c0 39.2 10.2 77.4 29.6 111.1L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3 18.6-68.1-4.4-7c-18.5-29.4-28.2-63.4-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.6 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.4 0-3.7-.9-6.9-.5-9.7-1.4-3.7-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3s19.9 53.7 22.6 57.4c2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/>
+            </svg>
+            Encomendar pelo WhatsApp
+        </button>
+    </div>
+</section>
+
+<div class="floating-cart">
+    <div class="floating-panel" id="floatingPanel">
+        <div class="float-panel-header">
+            <h3>O teu pedido</h3>
+            <button class="close-float" onclick="alternarPainel()" aria-label="Fechar carrinho" type="button"><i data-lucide="x"></i></button>
+        </div>
+        <div id="floatingItems"><p class="empty-cart">Ainda não adicionaste nenhum prato.</p></div>
+        <div class="float-total"><span>Total:</span><span id="floatingTotal">0 MTS</span></div>
+        <button class="float-view-btn" onclick="irParaCarrinho()" type="button">Ver carrinho completo</button>
+    </div>
+    <button class="floating-cart-button" onclick="alternarPainel()" type="button" aria-label="Abrir carrinho flutuante">
+        <i data-lucide="shopping-bag"></i>
+        <span class="float-cart-info"><strong>Meu carrinho</strong><small id="floatingButtonTotal">0 MTS</small></span>
+        <span class="float-badge" id="floatingCount">0</span>
+    </button>
+</div>
+
+<section class="section" id="entrega">
+    <h2 class="section-title">Entregas</h2>
+    <div class="delivery-box">
+        <p><i data-lucide="map-pin"></i> <strong>Localização:</strong> Beira - Matacuane 2100</p>
+        <p><i data-lucide="truck"></i> Faz a tua encomenda e confirma connosco os detalhes da entrega.</p>
+    </div>
+</section>
+
+<section class="section" id="sobre">
+    <h2 class="section-title">Sobre a Felex Food</h2>
+    <p>A Felex Food nasceu para proporcionar bons momentos através de comida saborosa e de qualidade. O nosso objetivo é surpreender-te em cada encomenda.</p>
+</section>
+
+<footer id="contactos">
+    <h2>Felex Food</h2>
+    <p>O sabor que surpreende!</p>
+    <p>Faz a tua encomenda e desfruta dos nossos sabores.</p>
+    <div class="footer-contact">
+        <i data-lucide="message-circle"></i>
+        <a href="https://wa.me/258852374284" target="_blank" rel="noopener noreferrer">WhatsApp: +258 852 374 284</a>
+    </div>
+    <p>Beira - Matacuane 2100</p>
+    <p>© 2026 Felex Food. Todos os direitos reservados.</p>
+</footer>
+
+<script>
+"use strict";
+
+const numeroWhatsApp = "258852374284";
+const CHAVE_CARRINHO = "felexFoodCarrinho";
+let carrinho = carregarCarrinho();
+let toastTimer = null;
+
+function carregarCarrinho() {
+    try {
+        const guardado = JSON.parse(localStorage.getItem(CHAVE_CARRINHO) || "[]");
+        if (!Array.isArray(guardado)) return [];
+        return guardado.filter(item =>
+            item &&
+            typeof item.nome === "string" &&
+            Number.isFinite(Number(item.preco)) &&
+            Number(item.preco) >= 0 &&
+            Number.isFinite(Number(item.quantidade)) &&
+            Number(item.quantidade) > 0
+        ).map(item => ({
+            nome: item.nome,
+            preco: Number(item.preco),
+            imagem: typeof item.imagem === "string" ? item.imagem : "",
+            quantidade: Math.floor(Number(item.quantidade))
+        }));
+    } catch (erro) {
+        return [];
+    }
+}
+
+function guardarCarrinho() {
+    try {
+        localStorage.setItem(CHAVE_CARRINHO, JSON.stringify(carrinho));
+    } catch (erro) {
+        // O carrinho continua funcional mesmo se o armazenamento estiver indisponível.
+    }
+}
+
+function formatarPreco(valor) {
+    return Number(valor).toLocaleString("pt-PT") + " MTS";
+}
+
+function notificar(mensagem) {
+    const toast = document.getElementById("toast");
+    document.getElementById("toastMessage").textContent = mensagem;
+    toast.classList.add("active");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove("active"), 2500);
+}
+
+function adicionar(nome, preco, imagem) {
+    const produto = carrinho.find(item => item.nome === nome);
+    if (produto) {
+        produto.quantidade++;
+    } else {
+        carrinho.push({ nome, preco, imagem, quantidade: 1 });
+    }
+    atualizarCarrinho();
+    notificar(nome + " adicionado ao carrinho!");
+}
+
+function calcularTotal() {
+    return carrinho.reduce((total, item) => total + item.preco * item.quantidade, 0);
+}
+
+function calcularQuantidade() {
+    return carrinho.reduce((total, item) => total + item.quantidade, 0);
+}
+
+function atualizarCarrinho() {
+    const total = calcularTotal();
+    const quantidade = calcularQuantidade();
+
+    document.getElementById("cartCount").textContent = quantidade;
+    document.getElementById("floatingCount").textContent = quantidade;
+    document.getElementById("cartTotal").textContent = formatarPreco(total);
+    document.getElementById("floatingTotal").textContent = formatarPreco(total);
+    document.getElementById("floatingButtonTotal").textContent = formatarPreco(total);
+
+    const cartItems = document.getElementById("cartItems");
+    const floatingItems = document.getElementById("floatingItems");
+
+    if (carrinho.length === 0) {
+        cartItems.innerHTML = '<p class="empty-cart">O teu carrinho está vazio.</p>';
+        floatingItems.innerHTML = '<p class="empty-cart">Ainda não adicionaste nenhum prato.</p>';
+        guardarCarrinho();
+        return;
+    }
+
+    cartItems.innerHTML = carrinho.map((item, index) => `
+        <div class="cart-item">
+            <div class="cart-item-info">
+                <strong>${escaparHTML(item.nome)}</strong>
+                <small>${formatarPreco(item.preco)} × ${item.quantidade}</small>
+                <small>Subtotal: ${formatarPreco(item.preco * item.quantidade)}</small>
+            </div>
+            <div class="quantity-controls">
+                <button type="button" onclick="diminuirPorIndice(${index})" aria-label="Diminuir quantidade">−</button>
+                <strong>${item.quantidade}</strong>
+                <button type="button" onclick="aumentarPorIndice(${index})" aria-label="Aumentar quantidade">+</button>
+                <button class="remove-btn" type="button" onclick="removerPorIndice(${index})" aria-label="Remover produto">
+                    <i data-lucide="trash-2"></i>
+                </button>
+            </div>
+        </div>
+    `).join("");
+
+    floatingItems.innerHTML = carrinho.map(item => `
+        <div class="float-item">
+            <img src="${escaparHTML(item.imagem)}" alt="${escaparHTML(item.nome)}" loading="lazy">
+            <div class="float-item-info">
+                <strong>${escaparHTML(item.nome)}</strong>
+                <small>${item.quantidade} × ${formatarPreco(item.preco)}</small>
+                <small>Subtotal: ${formatarPreco(item.preco * item.quantidade)}</small>
+            </div>
+        </div>
+    `).join("");
+
+    guardarCarrinho();
+    if (window.lucide) window.lucide.createIcons();
+}
+
+function escaparHTML(valor) {
+    return String(valor).replace(/[&<>"']/g, caractere => ({
+        "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#39;"
+    })[caractere]);
+}
+
+function aumentarPorIndice(index) {
+    if (!carrinho[index]) return;
+    carrinho[index].quantidade++;
+    atualizarCarrinho();
+}
+
+function diminuirPorIndice(index) {
+    if (!carrinho[index]) return;
+    carrinho[index].quantidade--;
+    if (carrinho[index].quantidade <= 0) carrinho.splice(index, 1);
+    atualizarCarrinho();
+}
+
+function removerPorIndice(index) {
+    if (!carrinho[index]) return;
+    carrinho.splice(index, 1);
+    atualizarCarrinho();
+    notificar("Produto removido do carrinho.");
+}
+
+function alternarPainel() {
+    document.getElementById("floatingPanel").classList.toggle("active");
+}
+
+function irParaCarrinho() {
+    document.getElementById("floatingPanel").classList.remove("active");
+    document.getElementById("carrinho").scrollIntoView({ behavior:"smooth" });
+}
+
+function pesquisarProdutos() {
+    const pesquisa = document.getElementById("searchInput").value.toLowerCase().trim();
+    const produtos = document.querySelectorAll(".product-card");
+    let encontrados = 0;
+
+    produtos.forEach(produto => {
+        const nome = (produto.dataset.name || "").toLowerCase();
+        const visivel = nome.includes(pesquisa);
+        produto.style.display = visivel ? "" : "none";
+        if (visivel) encontrados++;
+    });
+
+    document.getElementById("noResults").style.display = encontrados === 0 ? "block" : "none";
+}
+
+function abrirMenu() {
+    document.getElementById("sidebar").classList.add("active");
+    document.getElementById("menuOverlay").classList.add("active");
+}
+
+function fecharMenu() {
+    document.getElementById("sidebar").classList.remove("active");
+    document.getElementById("menuOverlay").classList.remove("active");
+}
+
+function finalizar() {
+    if (carrinho.length === 0) {
+        notificar("Adiciona primeiro um prato ao carrinho!");
+        return;
+    }
+
+    let mensagem = "Olá, Felex Food! Gostaria de fazer esta encomenda:\n\n";
+    carrinho.forEach(item => {
+        mensagem += "• " + item.nome +
+            "\nQuantidade: " + item.quantidade +
+            "\nPreço unitário: " + formatarPreco(item.preco) +
+            "\nSubtotal: " + formatarPreco(item.preco * item.quantidade) + "\n\n";
+    });
+    mensagem += "TOTAL: " + formatarPreco(calcularTotal());
+    mensagem += "\n\nLocalização de entrega: ";
+    mensagem += "\n\nAguardo a confirmação. Obrigado!";
+
+    const link = "https://wa.me/" + numeroWhatsApp + "?text=" + encodeURIComponent(mensagem);
+    window.open(link, "_blank", "noopener,noreferrer");
+}
+
+document.addEventListener("click", function(event) {
+    const painel = document.getElementById("floatingPanel");
+    const area = document.querySelector(".floating-cart");
+    if (painel.classList.contains("active") && !area.contains(event.target)) {
+        painel.classList.remove("active");
+    }
+});
+
+document.addEventListener("keydown", function(event) {
+    if (event.key === "Escape") {
+        fecharMenu();
+        document.getElementById("floatingPanel").classList.remove("active");
+    }
+});
+
+document.addEventListener("DOMContentLoaded", function() {
+    atualizarCarrinho();
+    if (window.lucide) window.lucide.createIcons();
+});
+</script>
+</body>
+</html>
